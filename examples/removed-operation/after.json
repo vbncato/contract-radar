@@ -1,0 +1,59 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Store API", "version": "2.0.0" },
+  "paths": {
+    "/customers/{id}": {
+      "get": {
+        "summary": "Fetch one customer",
+        "responses": {
+          "200": {
+            "description": "Customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "customer": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "email": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "summary": "Search orders (replaces GET /customers/{id}/orders)",
+        "responses": {
+          "200": {
+            "description": "Orders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orders": { "type": "array", "items": { "type": "object" } },
+                    "next_cursor": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "patch": {
+        "summary": "Update an order (cancel via status)",
+        "responses": { "200": { "description": "Updated" } }
+      }
+    }
+  }
+}

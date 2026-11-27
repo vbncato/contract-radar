@@ -1,0 +1,127 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Store API", "version": "1.4.0" },
+  "paths": {
+    "/invoices/{id}": {
+      "get": {
+        "operationId": "getInvoice",
+        "summary": "Fetch one invoice",
+        "responses": {
+          "200": {
+            "description": "Invoice",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["invoice"],
+                  "properties": {
+                    "invoice": {
+                      "type": "object",
+                      "required": ["id", "total", "currency"],
+                      "properties": {
+                        "id": { "type": "string" },
+                        "number": { "type": "string" },
+                        "total": { "type": "number" },
+                        "currency": { "type": "string" },
+                        "legacy_ref": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": { "error": { "type": "string" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "summary": "Create an order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["customer_id", "items"],
+                "properties": {
+                  "customer_id": { "type": "string" },
+                  "items": { "type": "array", "items": { "type": "object" } },
+                  "notes": { "type": "string" },
+                  "shipping": {
+                    "type": "object",
+                    "properties": {
+                      "address": { "type": "string" },
+                      "country": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "order": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "status": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shipments/{id}": {
+      "get": {
+        "operationId": "getShipment",
+        "summary": "Fetch shipment tracking",
+        "responses": {
+          "200": {
+            "description": "Shipment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tracking": {
+                      "type": "object",
+                      "properties": {
+                        "status": { "type": "string" },
+                        "carrier": { "type": "string" },
+                        "updated_at": { "type": "string", "format": "date-time" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

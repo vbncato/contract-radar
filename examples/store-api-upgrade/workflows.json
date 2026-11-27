@@ -1,0 +1,49 @@
+{
+  "workflows": [
+    {
+      "id": "invoice-export",
+      "name": "Invoice Export",
+      "steps": [
+        {
+          "id": "fetch-invoice",
+          "name": "Fetch invoice",
+          "method": "GET",
+          "path": "/invoices/{id}",
+          "response_status": "200",
+          "reads_response_fields": ["invoice.id", "invoice.total"],
+          "sends_request_fields": []
+        }
+      ]
+    },
+    {
+      "id": "order-intake",
+      "name": "Order Intake",
+      "steps": [
+        {
+          "id": "create-order",
+          "name": "Create order",
+          "method": "POST",
+          "path": "/orders",
+          "response_status": "201",
+          "reads_response_fields": ["order.id"],
+          "sends_request_fields": ["customer_id", "items"]
+        }
+      ]
+    },
+    {
+      "id": "shipment-tracking",
+      "name": "Shipment Tracking",
+      "steps": [
+        {
+          "id": "poll-shipment",
+          "name": "Poll shipment status",
+          "method": "GET",
+          "path": "/shipments/{id}",
+          "response_status": "200",
+          "reads_response_fields": ["tracking.status", "tracking.carrier"],
+          "sends_request_fields": []
+        }
+      ]
+    }
+  ]
+}

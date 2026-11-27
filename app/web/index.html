@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract Radar</title>
+  <meta name="description" content="See which workflows an API change affects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%2358a6ff' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%2358a6ff'/></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".45"/>
+        <circle cx="16" cy="16" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".7"/>
+        <path d="M16 16 L27 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+      </svg>
+      <div>
+        <h1>Contract Radar</h1>
+        <p class="tagline">See which workflows an API change affects.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <label class="visually-hidden" for="example">Example scenario</label>
+      <select id="example">
+        <option value="store-api-upgrade">Store API upgrade</option>
+        <option value="removed-operation">Removed operation</option>
+        <option value="needs-review">Needs review ($ref, allOf)</option>
+      </select>
+      <button type="button" id="load" class="btn">Load example</button>
+      <button type="button" id="compare" class="btn primary">Compare versions</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alert" class="alert" role="alert" hidden></div>
+
+    <section class="inputs" aria-label="Inputs">
+      <details class="input" id="box-old_contract">
+        <summary><span class="input-title">Old contract</span><span class="input-meta" id="meta-old_contract">OpenAPI 3.0 / 3.1 JSON</span></summary>
+        <label class="visually-hidden" for="old_contract">Old OpenAPI contract (JSON)</label>
+        <textarea id="old_contract" spellcheck="false" aria-describedby="err-old_contract" placeholder='{ "openapi": "3.1.0", "paths": { ... } }'></textarea>
+        <p class="field-error" id="err-old_contract" hidden></p>
+      </details>
+      <details class="input" id="box-new_contract">
+        <summary><span class="input-title">New contract</span><span class="input-meta" id="meta-new_contract">OpenAPI 3.0 / 3.1 JSON</span></summary>
+        <label class="visually-hidden" for="new_contract">New OpenAPI contract (JSON)</label>
+        <textarea id="new_contract" spellcheck="false" aria-describedby="err-new_contract" placeholder='{ "openapi": "3.1.0", "paths": { ... } }'></textarea>
+        <p class="field-error" id="err-new_contract" hidden></p>
+      </details>
+      <details class="input" id="box-dependencies">
+        <summary><span class="input-title">Workflow dependencies</span><span class="input-meta" id="meta-dependencies">Manifest JSON</span></summary>
+        <label class="visually-hidden" for="dependencies">Workflow dependency manifest (JSON)</label>
+        <textarea id="dependencies" spellcheck="false" aria-describedby="err-dependencies format-hint" placeholder='{ "workflows": [ ... ] }'></textarea>
+        <p class="field-error" id="err-dependencies" hidden></p>
+        <details class="format" id="format-hint">
+          <summary>Manifest format</summary>
+          <pre class="code">{
+  "workflows": [{
+    "id": "invoice-export",
+    "name": "Invoice Export",
+    "steps": [{
+      "id": "fetch-invoice",
+      "name": "Fetch invoice",
+      "method": "GET",
+      "path": "/invoices/{id}",
+      "response_status": "200",
+      "reads_response_fields": ["invoice.total"],
+      "sends_request_fields": []
+    }]
+  }]
+}</pre>
+          <p>Only the dependencies you declare here are checked. Field paths are dot-separated object keys.</p>
+        </details>
+      </details>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" tabindex="-1">
+      <div class="empty" id="empty">
+        <p class="empty-title">No comparison yet</p>
+        <p>Press <strong>Load example</strong>, then <strong>Compare versions</strong>. Or paste your own contracts and manifest above.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Checks <em>declared</em> workflow dependencies against a supported subset of OpenAPI 3.0/3.1 (inline JSON object schemas).
+    It is not a full compatibility check. All analysis runs in memory; nothing is stored or fetched.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "workflows": [
+    {
+      "id": "crm-sync",
+      "name": "CRM Sync",
+      "steps": [
+        {
+          "id": "fetch-customer",
+          "name": "Fetch customer",
+          "method": "GET",
+          "path": "/customers/{id}",
+          "response_status": "200",
+          "reads_response_fields": ["customer.email"],
+          "sends_request_fields": []
+        },
+        {
+          "id": "list-customer-orders",
+          "name": "List customer orders",
+          "method": "GET",
+          "path": "/customers/{id}/orders",
+          "response_status": "200",
+          "reads_response_fields": ["next_cursor"],
+          "sends_request_fields": []
+        }
+      ]
+    }
+  ]
+}

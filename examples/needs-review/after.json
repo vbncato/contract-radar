@@ -1,0 +1,77 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Store API", "version": "2.0.0" },
+  "paths": {
+    "/invoices/{id}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Invoice",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invoice": { "$ref": "#/components/schemas/Invoice" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  { "$ref": "#/components/schemas/OrderBase" },
+                  { "type": "object", "required": ["currency"] }
+                ]
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/shipments/{id}": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Shipment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "tracking": {
+                      "type": "object",
+                      "properties": { "status": { "type": "string" } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Invoice": {
+        "type": "object",
+        "properties": { "id": { "type": "string" }, "amount_due": { "type": "number" } }
+      },
+      "OrderBase": {
+        "type": "object",
+        "required": ["customer_id"],
+        "properties": { "customer_id": { "type": "string" } }
+      }
+    }
+  }
+}
